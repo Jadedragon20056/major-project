@@ -1,3 +1,4 @@
 {
-  "installCommand": "npm run install:all"
+  "installCommand": "npm run install:all",
+  "outputDirectory": "client/dist"
 }
