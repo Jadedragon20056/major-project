@@ -1,0 +1,40 @@
+# Face Recognition Attendance System — Requirements Manifest
+# Node.js & npm runtime environment
+
+# Runtime Prerequisites
+node>=22.5.0
+npm>=10.0.0
+git>=2.30.0
+
+# Backend Dependencies (server/package.json)
+express==4.21.2
+bcryptjs==2.4.3
+jsonwebtoken==9.0.2
+cors==2.8.5
+morgan==1.10.0
+multer==1.4.5-lts.1
+node:sqlite>=22.5.0
+
+# Frontend Dependencies (client/package.json)
+react==18.3.1
+react-dom==18.3.1
+@vladmandic/face-api==1.7.14
+framer-motion==11.18.2
+lucide-react==0.475.0
+canvas-confetti==1.9.4
+
+# Frontend Build Tools (client/package.json devDependencies)
+vite==5.4.14
+@vitejs/plugin-react==4.3.4
+@vitejs/plugin-basic-ssl==2.3.0
+tailwindcss==3.4.17
+postcss==8.5.1
+autoprefixer==10.4.20
+
+# System & Hardware
+min_ram=2GB
+recommended_ram=4GB
+min_disk=10GB
+recommended_os=Ubuntu 22.04 / 24.04 LTS / Windows 10/11
+ports=80,443,5000,3000
+protocol=HTTPS (Mandatory for Camera & Geolocation in production)

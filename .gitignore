@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production builds
+dist/
+build/
+client/dist/
+
+# SQLite databases & temp data
+server/data/*.db-journal
+server/data/*.db-wal
+server/data/*.db-shm
+
+# Archives & Backups
+*.zip
+*.tar
+*.gz
+*.rar
+
+# Environment & Logs
+.env
+.env.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS Files & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+server/data/*.db
+server/data/*.db-wal
+server/data/*.db-shm
+server/uploads/*
+!server/uploads/.gitkeep
+.env
