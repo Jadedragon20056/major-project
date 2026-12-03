@@ -66,10 +66,11 @@ Employees can register their facial signature once and subsequently mark their c
 
 ## 🏁 Quickstart Guide
 
-### 1. Default Administrator Credentials
-* **Admin Email:** `admin@attendance.com`
-* **Admin Password:** `admin123`
-* **Shared Employee Kiosk:** `employee@attendance.com` / `employee123` (or individual staff logins created by Admin)
+### 1. Development Demo Credentials
+The following accounts are seeded only in development. Production requires a unique administrator email and password during initial setup; the shared employee kiosk account is disabled in production.
+
+* **Development admin:** `admin@attendance.com` / `admin123`
+* **Development employee kiosk:** `employee@attendance.com` / `employee123`
 
 ### 2. First-Time Installation
 Install all backend and frontend dependencies in one command from the project root:
@@ -78,26 +79,14 @@ Install all backend and frontend dependencies in one command from the project ro
 npm run install:all
 ```
 
-### 3. Running the Application (Production Mode)
-Build the frontend and run the application on port `5000`:
-
-```bash
-npm run build
-npm start
-```
-
-Open your browser and navigate to:
-👉 **`http://localhost:5000`**
-
-### 4. Development Mode (with Live Hot Reload)
-Run both the Express API (port 5000) and the Vite development server (port 3000) simultaneously:
+### 3. Running Locally
+Start the development API and Vite frontend together:
 
 ```bash
 npm run dev
 ```
 
-Then visit:
-👉 **`http://localhost:3000`**
+Open `http://localhost:3000`. The development launcher generates a temporary JWT secret automatically.
 
 ---
 
@@ -136,7 +125,7 @@ Attendance/
 
 ## ✅ PRD Acceptance Criteria Checklist
 
-- [x] Admin can log into the application with secure credentials (`admin@attendance.com` / `admin123`).
+- [x] Administrators authenticate with configured credentials; development demo accounts are not seeded in production.
 - [x] Admin can register a new employee with auto-generated Employee ID (`EMP001`, `EMP002`, ...).
 - [x] Employee face can be captured through the browser camera or built-in test simulator.
 - [x] System successfully stores the employee's 128-dimensional facial recognition embedding in SQLite.
@@ -160,6 +149,8 @@ After signing in as an employee or administrator, select **Attendance help** in 
 
 The assistant helps explain common attendance decisions. It retrieves a passage from a bundled guide using weighted keyword overlap and inverse document frequency. Ambiguous or weak matches prompt the user to rephrase. Each question is searched independently. The feature runs in the browser, requires no model download or API key, and does not read personal attendance records. To revise answers when rules change, edit client/src/help/attendance-guide.md.
 
-### Local launch with Node.js 24
+### Render deployment
 
-From the project root, run `npm --prefix server ci`, `npm --prefix client ci --legacy-peer-deps`, then `npm run build`. Set the JWT_SECRET environment variable before starting the server. For a temporary local Windows PowerShell session, use `$env:JWT_SECRET = node -p "require('crypto').randomBytes(32).toString('hex')"`. Run `npm start` and visit http://localhost:5000.
+The root `render.yaml` defines a Node web service on a persistent disk mounted at `/var/data`. Connect this repository to Render as a Blueprint and deploy the Blueprint. Render generates `JWT_SECRET`; enter a unique `INITIAL_ADMIN_EMAIL` and a strong `INITIAL_ADMIN_PASSWORD` (at least 12 characters) when prompted. SQLite data and uploaded files are stored on the persistent disk. Because SQLite is a single-writer database on a mounted disk, keep this service at one instance; do not scale it horizontally.
+
+For a local production-mode launch, install dependencies and build the client with `npm run install:all` and `npm run build`, then set `JWT_SECRET`, `INITIAL_ADMIN_EMAIL`, and `INITIAL_ADMIN_PASSWORD` before running `npm start`. Production startup refuses to create the first administrator without those credentials.
